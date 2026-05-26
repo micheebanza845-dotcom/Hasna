@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasna Farm | Lodge, Écurie, Park & Réservations</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f7f3eb;
+      color: #1c1c1c;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --green: #1f4d2b;
+      --light-green: #5f8f48;
+      --beige: #f4ead7;
+      --brown: #7a4f2b;
+      --gold: #c9a45c;
+      --dark: #111;
+      --white: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 17, 17, 0.55);
+      backdrop-filter: blur(14px);
+      color: white;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 15px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      opacity: 0.9;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      color: white;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity 1.2s ease, transform 5s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.75),
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.15)
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 7%;
+      max-width: 850px;
+    }
+
+    .hero-content .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 40px;
+      margin-bottom: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: clamp(17px, 2vw, 22px);
+      max-width: 680px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 15px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: #e0bd70;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid white;
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #111;
+    }
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title small {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      color: var(--green);
+      margin: 12px 0;
+    }
+
+    .section-title p {
+      max-width: 760px;
+      margin: auto;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-img {
+      height: 520px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .about-img img {
+      height: 100%;
+    }
+
+    .about-text h2 {
+      font-size: 42px;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      background: white;
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .stat h3 {
+      color: var(--gold);
+      font-size: 28px;
+    }
+
+    .spaces {
+      background: #fff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(0,0,0,0.12);
+      transition: 0.35s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card-img {
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      height: 100%;
+      transition: 0.5s;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-content h3 {
+      color: var(--green);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card-content p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .card-content a {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .experiences {
+      background: linear-gradient(rgba(31,77,43,.93), rgba(31,77,43,.93)), url("hero-2.jpg");
+      background-size: cover;
+      background-attachment: fixed;
+      color: white;
+    }
+
+    .experiences .section-title h2,
+    .experiences .section-title p {
+      color: white;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .exp-item {
+      background: rgba(255,255,255,0.12);
+      padding: 28px;
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .exp-item h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .gallery-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      padding: 11px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      transition: 0.45s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.12);
+    }
+
+    .gallery-item::after {
+      content: attr(data-title);
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      color: white;
+      background: rgba(0,0,0,0.45);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .booking {
+      background: #fff;
+    }
+
+    .booking-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .booking-info {
+      background: var(--green);
+      color: white;
+      padding: 45px;
+      border-radius: 30px;
+      min-height: 100%;
+    }
+
+    .booking-info h2 {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .booking-info p {
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    form {
+      background: #f7f3eb;
+      padding: 35px;
+      border-radius: 30px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    }
+
+    form input,
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 14px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    form textarea {
+      min-height: 120px;
+      resize: none;
+    }
+
+    form button {
+      width: 100%;
+      padding: 16px;
+      border-radius: 40px;
+      background: var(--gold);
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .testimonials {
+      background: var(--beige);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 30px;
+      border-radius: 26px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    }
+
+    .testimonial p {
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .testimonial h4 {
+      color: var(--green);
+    }
+
+    .contact {
+      background: #111;
+      color: white;
+    }
+
+    .contact .section-title h2,
+    .contact .section-title p {
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 30px;
+    }
+
+    .contact-card h3 {
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    .contact-card p {
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .map-placeholder {
+      height: 350px;
+      background: linear-gradient(135deg, #263d2d, #111);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-align: center;
+      padding: 30px;
+    }
+
+    footer {
+      background: #050505;
+      color: white;
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #25D366;
+      color: white;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      z-index: 999;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1100px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 7%;
+        width: 250px;
+        background: rgba(17,17,17,0.95);
+        flex-direction: column;
+        padding: 25px;
+        border-radius: 20px;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-content {
+        padding-top: 90px;
+      }
+
+      .about,
+      .booking-container,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img {
+        height: 360px;
+      }
+
+      .stats,
+      .exp-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .booking-info h2,
+      .about-text h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="logo">Hasna <span>Farm</span></div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#espaces">Espaces</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#reservation">Réservation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div class="hero-slide active" style="background-image:url('hero-1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('hero-2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('hero-3.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('lodge-1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('ecurie-1.jpg')"></div>
+
+    <div class="hero-content">
+      <div class="badge">Lodge • Écurie • Parc • Animaux • Détente • Événements</div>
+      <h1>Bienvenue à <span>Hasna Farm</span></h1>
+      <p>
+        Votre destination nature, détente et aventure à Lubumbashi.
+        Un lieu unique pour se détendre, découvrir et vivre des moments inoubliables.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#reservation" class="btn btn-primary">Réserver maintenant</a>
+        <a href="#espaces" class="btn btn-outline">Découvrir nos espaces</a>
+        <a href="https://wa.me/243000000000" class="btn btn-outline">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="about fade">
+      <div class="about-img">
+        <img src="about.jpg" alt="Hasna Farm">
+      </div>
+
+      <div class="about-text">
+        <h2>Hasna Farm, votre deuxième maison au cœur de la nature.</h2>
+        <p>
+          Hasna Farm est un espace naturel et touristique situé à Lubumbashi,
+          pensé pour offrir une expérience complète entre détente, découverte et loisirs.
+        </p>
+        <p>
+          Que vous veniez en famille, entre amis, en couple ou pour un événement,
+          Hasna Farm vous accueille dans un cadre calme, verdoyant et chaleureux.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>5+</h3>
+            <p>Espaces à découvrir</p>
+          </div>
+          <div class="stat">
+            <h3>100%</h3>
+            <p>Nature & détente</p>
+          </div>
+          <div class="stat">
+            <h3>24h</h3>
+            <p>Réservation facile</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spaces" id="espaces">
+    <div class="section-title fade">
+      <small>Nos espaces</small>
+      <h2>Découvrez Hasna Farm</h2>
+      <p>
+        Entre lodge, écurie, animaux, espaces verts et véhicules vintage,
+        Hasna Farm vous offre une expérience complète à Lubumbashi.
+      </p>
+    </div>
+
+    <div class="cards fade">
+      <div class="card">
+        <div class="card-img">
+          <img src="lodge-1.jpg" alt="Hasna Lodge">
+        </div>
+        <div class="card-content">
+          <h3>Hasna Lodge</h3>
+          <p>Chambres confortables, terrasses, détente et hébergement dans un cadre naturel.</p>
+          <a href="#reservation">Réserver →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img src="ecurie-1.jpg" alt="Hasna Écurie">
+        </div>
+        <div class="card-content">
+          <h3>Hasna Écurie</h3>
+          <p>Balades à cheval, séances d’équitation, photos et expériences pour enfants et adultes.</p>
+          <a href="#reservation">Réserver →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img src="animaux-1.jpg" alt="Hasna Animals">
+        </div>
+        <div class="card-content">
+          <h3>Hasna Animals</h3>
+          <p>Découvrez les animaux de la ferme dans une ambiance familiale et éducative.</p>
+          <a href="#reservation">Visiter →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img src="park-1.jpg" alt="Hasna Park">
+        </div>
+        <div class="card-content">
+          <h3>Hasna Park</h3>
+          <p>Jardins, espaces verts, coins détente et activités en plein air.</p>
+          <a href="#reservation">Découvrir →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img src="vintage-1.jpg" alt="Hasna Vintage Véhicules">
+        </div>
+        <div class="card-content">
+          <h3>Vintage Véhicules</h3>
+          <p>Un espace dédié aux véhicules vintage, aux expositions et aux passionnés.</p>
+          <a href="#reservation">Voir plus →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experiences" id="experiences">
+    <div class="section-title fade">
+      <small>Expériences</small>
+      <h2>Vivez des moments uniques</h2>
+      <p>
+        Hasna Farm est l’endroit idéal pour une sortie en famille,
+        un séjour, une balade, un shooting ou un événement privé.
+      </p>
+    </div>
+
+    <div class="exp-grid fade">
+      <div class="exp-item">
+        <h3>Séjour au lodge</h3>
+        <p>Profitez d’un hébergement calme, confortable et proche de la nature.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Balade à cheval</h3>
+        <p>Découvrez l’écurie et vivez une expérience d’équitation agréable.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Visite des animaux</h3>
+        <p>Une activité parfaite pour les familles, enfants et visiteurs curieux.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Journée détente</h3>
+        <p>Un espace vert pour respirer, se reposer et profiter du calme.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Shooting photo</h3>
+        <p>Un décor naturel parfait pour vos photos, vidéos et souvenirs.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Événements privés</h3>
+        <p>Organisez vos rencontres, anniversaires, sorties ou événements spéciaux.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="section-title fade">
+      <small>Galerie</small>
+      <h2>Quelques images de Hasna Farm</h2>
+      <p>
+        Découvrez l’ambiance du lodge, de l’écurie, du parc,
+        des animaux et des espaces extérieurs.
+      </p>
+    </div>
+
+    <div class="gallery-filter fade">
+      <button class="filter-btn active" onclick="filterGallery('all')">Tout</button>
+      <button class="filter-btn" onclick="filterGallery('lodge')">Lodge</button>
+      <button class="filter-btn" onclick="filterGallery('ecurie')">Écurie</button>
+      <button class="filter-btn" onclick="filterGallery('animaux')">Animaux</button>
+      <button class="filter-btn" onclick="filterGallery('park')">Park</button>
+      <button class="filter-btn" onclick="filterGallery('vintage')">Vintage</button>
+    </div>
+
+    <div class="gallery-grid fade">
+      <div class="gallery-item" data-category="lodge" data-title="Hasna Lodge">
+        <img src="lodge-1.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="lodge" data-title="Chambre Lodge">
+        <img src="lodge-2.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="ecurie" data-title="Hasna Écurie">
+        <img src="ecurie-1.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="ecurie" data-title="Balade à cheval">
+        <img src="ecurie-2.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="animaux" data-title="Hasna Animals">
+        <img src="animaux-1.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="park" data-title="Hasna Park">
+        <img src="park-1.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="vintage" data-title="Vintage Véhicules">
+        <img src="vintage-1.jpg" alt="">
+      </div>
+      <div class="gallery-item" data-category="park" data-title="Espace détente">
+        <img src="hero-3.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="reservation">
+    <div class="section-title fade">
+      <small>Réservation</small>
+      <h2>Réservez votre expérience</h2>
+      <p>
+        Remplissez le formulaire et envoyez directement votre demande sur WhatsApp.
+        Aucun paiement direct n’est effectué sur le site.
+      </p>
+    </div>
+
+    <div class="booking-container fade">
+      <div class="booking-info">
+        <h2>Planifiez votre visite</h2>
+        <p>
+          Vous souhaitez réserver une chambre, une activité à l’écurie,
+          une visite du parc, une sortie en famille ou un événement ?
+        </p>
+        <p>
+          Envoyez-nous votre demande via WhatsApp et notre équipe vous répondra rapidement.
+        </p>
+        <p><strong>Adresse :</strong> Lubumbashi, Route Kasenga, RDC</p>
+        <p><strong>Instagram :</strong> @hasna_farm_officiel</p>
+      </div>
+
+      <form onsubmit="sendWhatsApp(event)">
+        <input type="text" id="name" placeholder="Nom complet" required>
+        <input type="text" id="phone" placeholder="Numéro WhatsApp" required>
+
+        <select id="service" required>
+          <option value="">Service souhaité</option>
+          <option value="Hasna Lodge">Hasna Lodge</option>
+          <option value="Hasna Écurie">Hasna Écurie</option>
+          <option value="Hasna Animals">Hasna Animals</option>
+          <option value="Hasna Park">Hasna Park</option>
+          <option value="Événement">Événement</option>
+          <option value="Autre">Autre</option>
+        </select>
+
+        <input type="date" id="date" required>
+        <input type="number" id="people" placeholder="Nombre de personnes" required>
+        <textarea id="message" placeholder="Votre message"></textarea>
+
+        <button type="submit">Réserver via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="section-title fade">
+      <small>Témoignages</small>
+      <h2>Ils ont aimé Hasna Farm</h2>
+    </div>
+
+    <div class="testimonial-grid fade">
+      <div class="testimonial">
+        <p>“Un endroit calme et magnifique pour se détendre en famille.”</p>
+        <h4>Client satisfait</h4>
+      </div>
+      <div class="testimonial">
+        <p>“Les chambres sont confortables et le cadre est très agréable.”</p>
+        <h4>Visiteur du lodge</h4>
+      </div>
+      <div class="testimonial">
+        <p>“L’expérience avec les chevaux était superbe. Je recommande.”</p>
+        <h4>Passionné d’équitation</h4>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-title fade">
+      <small>Contact</small>
+      <h2>Contactez Hasna Farm</h2>
+      <p>Nous sommes disponibles pour vos réservations, visites et événements.</p>
+    </div>
+
+    <div class="contact-grid fade">
+      <div class="contact-card">
+        <h3>Informations</h3>
+        <p><strong>Adresse :</strong> Lubumbashi, Route Kasenga, RDC</p>
+        <p><strong>WhatsApp :</strong> +243 000 000 000</p>
+        <p><strong>Instagram :</strong> @hasna_farm_officiel</p>
+        <p><strong>Horaires :</strong> Tous les jours, selon réservation</p>
+
+        <br>
+        <a href="https://wa.me/243000000000" class="btn btn-primary">Nous écrire sur WhatsApp</a>
+      </div>
+
+      <div class="map-placeholder">
+        <div>
+          <h3>Carte Google Maps</h3>
+          <p>Insérez ici le lien Google Maps de Hasna Farm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Hasna Farm. Tous droits réservés.</p>
+    <p>Hasna Farm, votre deuxième maison au cœur de la nature.</p>
+  </footer>
+
+  <a href="https://wa.me/243000000000" class="whatsapp-float">☘</a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    const slides = document.querySelectorAll(".hero-slide");
+    let index = 0;
+
+    setInterval(() => {
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }, 4500);
+
+    const fadeElements = document.querySelectorAll(".fade");
+
+    function showOnScroll() {
+      fadeElements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if (position < screenHeight - 100) {
+          el.classList.add("show");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", showOnScroll);
+    window.addEventListener("load", showOnScroll);
+
+    function filterGallery(category) {
+      const items = document.querySelectorAll(".gallery-item");
+      const buttons = document.querySelectorAll(".filter-btn");
+
+      buttons.forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+
+      items.forEach(item => {
+        if (category === "all" || item.dataset.category === category) {
+          item.style.display = "block";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    function sendWhatsApp(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const people = document.getElementById("people").value;
+      const message = document.getElementById("message").value;
+
+      const whatsappNumber = "243000000000";
+
+      const text = `Bonjour Hasna Farm, je souhaite faire une réservation.%0A%0A` +
+        `Nom : ${name}%0A` +
+        `WhatsApp : ${phone}%0A` +
+        `Service souhaité : ${service}%0A` +
+        `Date : ${date}%0A` +
+        `Nombre de personnes : ${people}%0A` +
+        `Message : ${message}`;
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
